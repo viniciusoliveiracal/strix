@@ -1,0 +1,16 @@
+
+#tab-midia .mbar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+#tab-midia .mbar input{flex:1;min-width:180px}
+.meng{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px}
+.meng button{font-size:11px;padding:6px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--dim)}
+.meng button.on{color:#1a1206;background:linear-gradient(135deg,var(--gold),var(--gold2));border-color:transparent;font-weight:700}
+.mres{display:flex;flex-direction:column;gap:8px}
+.mcard{background:var(--surface);border:1px solid var(--line);border-left:3px solid var(--cyan);border-radius:12px;padding:10px 12px;font-size:13px}
+.mcard a{color:var(--cyan);word-break:break-all}
+.mcard .sub{color:var(--dim);font-size:11px;margin-top:3px}
+.mvid{margin-top:14px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.mvid iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:10px;margin-bottom:10px}
+.mvid pre{font-family:var(--mono);font-size:12px;white-space:pre-wrap;color:var(--text);max-height:300px;overflow:auto}
+#tab-midia ::-webkit-scrollbar{width:9px}#tab-midia ::-webkit-scrollbar-track{background:var(--bg2)}
+#tab-midia ::-webkit-scrollbar-thumb{background:linear-gradient(var(--gold),var(--gold2));border-radius:8px;border:2px solid var(--bg2)}
+#tab-midia{scrollbar-width:thin;scrollbar-color:var(--gold) var(--bg2)}

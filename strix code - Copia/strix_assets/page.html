@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Big Boss</title>
+<!--STRIX_ASSET:page_1.css--></head><body>
+<div class="bg"></div>
+<header class="top"><div class="brand"><h1>BIG BOSS</h1><span>command deck</span></div>
+<div class="top-right"><span class="led" id="led"></span><span class="chip gold" id="keyChip">🔑0</span><span class="chip" id="tokChip">0 tk</span><button class="icon-btn" id="mute">🔊</button><span class="chip" id="modelChip">…</span></div></header>
+<nav class="side">
+<button class="nav-btn active" data-tab="chat">▣ Chat</button><button class="nav-btn" data-tab="equipe">⚉ Equipe</button><button class="nav-btn" data-tab="memoria">🧠 Memória</button><button class="nav-btn" data-tab="arquivos">🗀 Arquivos</button><button class="nav-btn" data-tab="ajustes">⚙ Ajustes</button>
+<div class="side-status"><div class="lbl">tokens</div><div class="meter"><i id="meter"></i></div><div class="val" id="tokVal">0</div><div class="lbl" style="margin-top:9px">estado</div><div class="val" id="runVal" style="color:var(--green)">livre</div></div>
+</nav>
+<main class="main">
+<section class="tab active" id="tab-chat"><div class="chat-wrap"><div class="stream" id="stream"></div>
+<aside class="ops"><div><h3>tokens</h3><div class="big" id="opsTok">0</div><div class="meter"><i id="opsMeter"></i></div></div><div><h3>chaves</h3><div class="list" id="opsKeys"></div></div><div><h3>agentes</h3><div class="list" id="opsTeam"></div></div><div><h3>log</h3><input id="logFilter" placeholder="filtrar…" style="width:100%;margin:6px 0;font-size:11px"><div class="log" id="opsLog"></div></div></aside></div>
+<div class="composer"><div class="sug" id="sug"></div><div class="chips" id="chips"></div>
+<div class="inputrow"><textarea id="input" rows="1" placeholder="Peça ao Big Boss… ou / para comandos"></textarea><button id="cancel" hidden>■</button><button id="send">➤</button></div>
+<div class="composer-foot"><label><input type="checkbox" id="autoQuick"> auto-aprovar</label><span>/ajuda lista comandos</span></div></div></section>
+<section class="tab" id="tab-equipe"><div class="panel-head"><h2>Equipe</h2><div class="sub">contrate/delegue/demita</div></div>
+<div class="form"><label>contratar</label><div class="row"><input id="agNome" placeholder="nome"><input id="agModelo" placeholder="modelo"></div><input id="agFuncao" placeholder="função">
+<div class="checks"><label><input type="checkbox" value="escrever_arquivo" class="agTool"> escrever</label><label><input type="checkbox" value="editar_arquivo" class="agTool"> editar</label><label><input type="checkbox" value="rodar_comando" class="agTool"> comandos</label></div>
+<div><button class="btn gold" id="agCreate">Contratar</button></div></div>
+<div class="toolbar"><input id="teamSearch" placeholder="buscar…"><select id="teamSort"><option value="nome">nome</option><option value="tokens">tokens</option><option value="tarefas">tarefas</option></select></div><div class="grid" id="teamGrid"></div></section>
+<section class="tab" id="tab-memoria"><div class="panel-head"><h2>Memória</h2><div class="sub">~/.strix-code/memoria.md</div></div>
+<div class="form"><label>adicionar</label><div class="row"><input id="memInput" placeholder="fato"><button class="btn gold" id="memAdd" style="flex:0 0 auto">Salvar</button></div></div>
+<div class="toolbar"><input id="memSearch" placeholder="buscar…"></div><div class="list" id="memList"></div></section>
+<section class="tab" id="tab-arquivos"><div class="panel-head"><h2>Arquivos</h2><div class="sub" id="cwdLabel">…</div></div>
+<div class="toolbar"><input id="filePath"><button class="btn ghost" id="fileUp" style="flex:0 0 auto">↑</button><button class="btn ghost" id="fileGo" style="flex:0 0 auto">ir</button><input id="fileFilter" placeholder="filtrar…"></div><div class="list" id="fileList"></div></section>
+<section class="tab" id="tab-ajustes"><div class="panel-head"><h2>Ajustes</h2><div class="sub">ao vivo</div></div>
+<div class="form"><label>chaves</label><div class="list" id="keyList"></div></div>
+<div class="form"><label>modelo</label><div class="row"><select id="setModel"></select><button class="btn ghost" id="loadModels" style="flex:0 0 auto">recarregar</button></div>
+<div class="row"><div><label>paralelo</label><input id="setParalelo" type="number"></div><div><label>contexto</label><input id="setCtx" type="number"></div></div>
+<div class="row"><div><label>saída máx</label><input id="setMaxout" type="number"></div><div><label>timeout</label><input id="setCmd" type="number"></div></div>
+<div class="checks"><label><input type="checkbox" id="setAuto"> auto-aprovar</label></div>
+<div class="row"><button class="btn gold" id="setApply">Aplicar</button><button class="btn red" id="setClear" style="flex:0 0 auto">Limpar contexto</button></div></div></section>
+</main>
+<div class="modal" id="modal" hidden><div class="box"><header><h3 id="modalTitle">…</h3><button class="icon-btn" id="modalClose">✕</button></header><div class="body" id="modalBody"></div></div></div>
+<div class="toasts" id="toasts"></div>
+<!--STRIX_ASSET:page_2.js--></body></html>
